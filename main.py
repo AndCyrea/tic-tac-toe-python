@@ -1,114 +1,101 @@
+import os
 print("Welcome to the Tic Tac Toe!\n")
 print("Are you ready to play? 🌈\n")
 
-board = ["1","2","3","4","5","6","7","8","9"]
+
+def clear_screen():
+    print("\n" * 50)
+
 
 def print_board(board):
-    print(f"{board[0]} | {board[1]} | {board[2]}")
-    print("----------")
-    print(f"{board[3]} | {board[4]} | {board[5]}")
-    print("----------")
-    print(f"{board[6]} | {board[7]} | {board[8]}\n")
-print_board(board)
+    print("\n")
+    print(f" {board[0]} | {board[1]} | {board[2]} ")
+    print("---+---+---")
+    print(f" {board[3]} | {board[4]} | {board[5]} ")
+    print("---+---+---")
+    print(f" {board[6]} | {board[7]} | {board[8]} ")
+    print("\n")
+
 
 def three_in_a_row(board):
     return (
-        # Reihen
-            (board[0] == board[1] == board[2]) or
-            (board[3] == board[4] == board[5]) or
-            (board[6] == board[7] == board[8]) or
-
-            # Spalten
-            (board[0] == board[3] == board[6]) or
-            (board[1] == board[4] == board[7]) or
-            (board[2] == board[5] == board[8]) or
-
-            # Diagonalen
-            (board[0] == board[4] == board[8]) or
-            (board[2] == board[4] == board[6])
+        (board[0] == board[1] == board[2]) or
+        (board[3] == board[4] == board[5]) or
+        (board[6] == board[7] == board[8]) or
+        (board[0] == board[3] == board[6]) or
+        (board[1] == board[4] == board[7]) or
+        (board[2] == board[5] == board[8]) or
+        (board[0] == board[4] == board[8]) or
+        (board[2] == board[4] == board[6])
     )
 
 
-# 👉 HIER aufrufen!
+def is_draw(board):
+    return all(field in ["X", "O"] for field in board)
 
 
-print("Player X are you ready?\n")
+def play_game():
+    board = ["1","2","3","4","5","6","7","8","9"]
+    current_player = "X"
+    game_is_running = True
 
-game_is_going_on = True
-current_player = "X"
-
-while game_is_going_on:
-    print(f"Player {current_player}'s turn")
-    try:
-        position = int(input("Choose your number between 1 - 9:\n"))
-
-    except ValueError:
-        print("Please enter a valid number!")
-        continue
-
-    if position not in range(1, 10):
-        print("Please enter a number between 1 and 9!")
-        continue
-    index = position - 1
-
-    if board[index] not in ["X", "O"]:
-        board[index] = current_player
+    while game_is_running:
         print_board(board)
 
-        # 👉 GEWINN prüfen
-        if three_in_a_row(board):
-            print(f"Player {current_player} wins!")
-            game_is_going_on = False
+        print(f"Player {current_player}'s turn")
 
-        # 👉 UNENTSCHIEDEN prüfen
-        elif all(field in ["X", "O"] for field in board):
-            print("It's a draw!")
-            game_is_going_on = False
+        try:
+            position = int(input("Choose a number (1-9): "))
+        except ValueError:
+            print("❌ Invalid input!")
+            continue
+
+        if position not in range(1, 10):
+            print("❌ Please choose 1-9!")
+            continue
+
+        index = position - 1
+
+        if board[index] in ["X", "O"]:
+            print("❌ Field already taken!")
+            continue
+
+        board[index] = current_player
+
+        if three_in_a_row(board):
+            print_board(board)
+            print(f"🏆 Player {current_player} wins!")
+            game_is_running = False
+
+        elif is_draw(board):
+            print_board(board)
+            print("🤝 It's a draw!")
+            game_is_running = False
 
         else:
-            # 👉 Spieler wechseln
-            if current_player == "X":
-                current_player = "O"
-            else:
-                current_player = "X"
-
-    else:
-        print("Field already taken!")
-
-#while True:
-    # Eingabe
-    # Zug machen
-    # Board anzeigen
-
-#while game_is_going_on:
-
-    # 1. Spieler macht Zug
-
-    # 2. Board aktualisieren
-
-    # 3. 👉 GEWINN PRÜFEN
-    # wenn ja → Spiel beenden
-
-    # 4. 👉 UNENTSCHIEDEN prüfen
-    # wenn ja → Spiel beenden
-
-    # 5. Spieler wechseln
+            current_player = "O" if current_player == "X" else "X"
 
 
-#CHECKLISTE:
+def main_menu():
+    while True:
+        clear_screen()
+        print("🎮 TIC TAC TOE")
+        print("================")
+        print("1. Start Game")
+        print("2. Exit")
 
-#[ ] Board anzeigen
-#[ ] Input verarbeiten
-#[ ] Feld setzen
-#[ ] Loop
-#[ ] Spieler wechseln
-#[ ] Gewinn prüfen
+        choice = input("\nChoose option: ")
+
+        if choice == "1":
+            play_game()
+            input("\nPress Enter to return to menu...")
+
+        elif choice == "2":
+            print("Goodbye 👋")
+            break
+
+        else:
+            print("❌ Invalid choice!")
 
 
-#kürzere Schreibweise
-#if board[index] != "X" and board[index] != "O":
-    #is same if board[index] not in ["X", "O"]:
-
-#Feld 1 = Index 0
-
-#continue bedeutet --> wieder zurück in Schleife
+main_menu()
